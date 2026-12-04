@@ -57,6 +57,10 @@ class SavedNotebookTest(unittest.TestCase):
     def test_no_local_paths_or_colab_traces(self):
         self.assertIsNone(FORBIDDEN.search(NOTEBOOK.read_text(encoding="utf-8")))
 
+    def test_leaderboard_screenshot_attached(self):
+        cells = [c for c in load()["cells"] if c["cell_type"] == "markdown"]
+        self.assertTrue(any("leaderboard.png" in c.get("attachments", {}) for c in cells))
+
 
 class SubmissionFormatTest(unittest.TestCase):
     def test_columns_rows_and_values(self):
