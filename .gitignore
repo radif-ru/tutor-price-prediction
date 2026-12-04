@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.ipynb_checkpoints/
+# Данные соревнования распространяются только через Kaggle (правила соревнования).
+data/*
+!data/README.md
